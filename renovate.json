@@ -21,7 +21,7 @@
       "automerge": false
     },
     {
-      "description": "Automerge npm patch and minor updates in web and widget",
+      "description": "Automerge npm patch and minor updates",
       "matchManagers": ["npm"],
       "matchDatasources": ["npm"],
       "matchUpdateTypes": ["minor", "patch"],
