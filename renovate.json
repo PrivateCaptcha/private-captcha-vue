@@ -1,8 +1,31 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:base"
+    "config:recommended",
+    "helpers:pinGitHubActionDigestsToSemver"
   ],
   "minimumReleaseAge": "14 days",
-  "prConcurrentLimit": 5
+  "internalChecksFilter": "strict",
+  "rebaseWhen": "auto",
+  "postUpdateOptions": ["gomodTidy"],
+  "prConcurrentLimit": 5,
+  "automerge": false,
+  "automergeType": "pr",
+  "platformAutomerge": false,
+  "ignoreTests": false,
+  "internalChecksAsSuccess": false,
+  "packageRules": [
+    {
+      "description": "Default to manual merging unless explicitly allowed below",
+      "matchPackageNames": ["*"],
+      "automerge": false
+    },
+    {
+      "description": "Automerge npm patch and minor updates in web and widget",
+      "matchManagers": ["npm"],
+      "matchDatasources": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
+    }
+  ]
 }
